@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chkilita Boutique - زيوت طبيعية وتبريمة مغربية</title>
+  <!-- رابط خط Cairo المحسن -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- أيقونات Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-pink: #a25b74;
+      --light-pink: #fce7f3;
+      --primary-green: #7a9e84;
+      --dark-green: #5a7c65;
+      --light-beige: #f8f3e6;
+      --gold: #d4af37;
+      --text-color: #333;
+      --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+      --border-radius: 12px;
+      --accent-color: #c97b94;
+      --gradient-start: #a25b74;
+      --gradient-end: #8a4a62;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: "Cairo", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fff;
+      color: var(--text-color);
+      direction: rtl;
+      scroll-behavior: smooth;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    /* تحسينات الهيدر */
+    header {
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      color: white;
+      padding: 25px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.1' d='M0,128L48,117.3C96,107,192,85,288,112C384,139,480,213,576,218.7C672,224,768,160,864,138.7C960,117,1056,139,1152,138.7C1248,139,1344,117,1392,106.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .header-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      position: relative;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+      animation: fadeInDown 1s ease;
+    }
+    
+    header p {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      position: relative;
+      animation: fadeInUp 1s ease;
+    }
+    
+    /* تحسينات القائمة */
+    nav {
+      background: var(--primary-green);
+      text-align: center;
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    
+    nav a {
+      color: white;
+      padding: 17px 22px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      transition: var(--transition);
+      position: relative;
+      font-size: 1.05rem;
+    }
+    
+    nav a:hover {
+      background-color: var(--dark-green);
+    }
+    
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 50%;
+      width: 0;
+      height: 3px;
+      background: var(--light-pink);
+      transition: var(--transition);
+    }
+    
+    nav a:hover::after {
+      width: 80%;
+      right: 10%;
+    }
+    
+    /* سلة التسوق */
+    .cart-icon {
+      position: relative;
+      padding: 17px 25px;
+      color: white;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .cart-icon:hover {
+      background-color: var(--dark-green);
+    }
+    
+    .cart-count {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--primary-pink);
+      color: white;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      transition: transform 0.3s ease;
+    }
+    
+    .cart-icon.shake .cart-count {
+      animation: shake 0.5s ease;
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.2); }
+      50% { transform: scale(0.8); }
+      75% { transform: scale(1.1); }
+    }
+    
+    /* سلة التسوق المنبثقة */
+    .cart-popup {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 380px;
+      height: 100vh;
+      background: white;
+      box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+      z-index: 1001;
+      transition: var(--transition);
+      padding: 25px;
+      overflow-y: auto;
+      direction: rtl;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .cart-popup.open {
+      right: 0;
+    }
+    
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+    
+    .cart-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #eee;
+    }
+    
+    .cart-header h3 {
+      color: var(--primary-pink);
+      font-size: 1.5rem;
+    }
+    
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--text-color);
+      transition: var(--transition);
+    }
+    
+    .close-cart:hover {
+      color: var(--primary-pink);
+      transform: rotate(90deg);
+    }
+    
+    .cart-items {
+      margin-bottom: 20px;
+      flex: 1;
+    }
+    
+    .cart-item {
+      display: flex;
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #eee;
+      align-items: center;
+    }
+    
+    .cart-item-img {
+      width: 80px;
+      height: 80px;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      margin-left: 15px;
+      box-shadow: var(--shadow);
+    }
+    
+    .cart-item-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    
+    .cart-item:hover .cart-item-img img {
+      transform: scale(1.05);
+    }
+    
+    .cart-item-details {
+      flex: 1;
+    }
+    
+    .cart-item-title {
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--primary-pink);
+    }
+    
+    .cart-item-price {
+      color: var(--primary-green);
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    
+    .cart-item-quantity {
+      display: flex;
+      align-items: center;
+      margin-top: 8px;
+    }
+    
+    .quantity-btn {
+      background: var(--light-pink);
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-weight: bold;
+      transition: var(--transition);
+      font-size: 1rem;
+    }
+    
+    .quantity-btn:hover {
+      background: var(--primary-pink);
+      color: white;
+    }
+    
+    .quantity-number {
+      margin: 0 10px;
+      font-weight: 600;
+      min-width: 20px;
+      text-align: center;
+    }
+    
+    .remove-item {
+      color: #ff6b6b;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.4rem;
+      margin-right: auto;
+      transition: var(--transition);
+      padding: 5px;
+    }
+    
+    .remove-item:hover {
+      color: #ff0000;
+      transform: scale(1.2);
+    }
+    
+    .cart-footer {
+      margin-top: auto;
+      border-top: 2px solid var(--primary-green);
+      padding-top: 20px;
+    }
+    
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 1.3rem;
+      padding: 10px 0;
+      margin-bottom: 20px;
+      color: var(--primary-pink);
+    }
+    
+    .checkout-btn {
+      background: var(--primary-green);
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      width: 100%;
+      border-radius: var(--border-radius);
+      font-weight: bold;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+      font-size: 1.1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(122, 158, 132, 0.3);
+    }
+    
+    .checkout-btn:hover {
+      background: var(--dark-green);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(122, 158, 132, 0.4);
+    }
+    
+    .checkout-btn i {
+      margin-left: 10px;
+    }
+    
+    .empty-cart {
+      text-align: center;
+      padding: 40px 20px;
+      color: #888;
+    }
+    
+    .empty-cart i {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: #ccc;
+    }
+    
+    /* تحسينات القسم الرئيسي */
+    section {
+      padding: 70px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    h2 {
+      text-align: center;
+      color: var(--primary-pink);
+      margin-bottom: 50px;
+      font-size: 2.4rem;
+      position: relative;
+      padding-bottom: 20px;
+    }
+    
+    h2::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 50%;
+      transform: translateX(50%);
+      width: 100px;
+      height: 4px;
+      background: var(--primary-green);
+      border-radius: 2px;
+    }
+    
+    /* Hero Section محسنة - مع صورة الخلفية */
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('image/backg.png') center/cover no-repeat;
+      color: white;
+      border-radius: 0px 0px 30px 30px;
+      margin: 0 0px 0px;
+    }
+    
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .hero-logo {
+      width: 280px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      transition: transform 0.5s ease;
+      animation: float 3s ease-in-out infinite;
+      margin-bottom: 35px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 15px;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    
+    .hero-logo:hover {
+      transform: scale(1.05);
+    }
+    
+    .hero h1 {
+      margin: 25px 0 20px;
+      color: white;
+      font-size: 3.1rem;
+      animation: fadeInUp 1s ease;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #f0f0f0;
+      animation: fadeInUp 1.2s ease;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+      line-height: 1.8;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: var(--primary-pink);
+      color: white;
+      padding: 16px 40px;
+      margin-top: 35px;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 700;
+      transition: var(--transition);
+      box-shadow: 0 5px 15px rgba(162, 91, 116, 0.4);
+      animation: fadeInUp 1.4s ease;
+      font-size: 1.2rem;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0%;
+      height: 100%;
+      background: var(--primary-green);
+      transition: var(--transition);
+      z-index: -1;
+      border-radius: 30px;
+    }
+    
+    .btn:hover {
+      background: var(--primary-pink);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(162, 91, 116, 0.5);
+    }
+    
+    .btn:hover::before {
+      width: 100%;
+    }
+    
+    .btn i {
+      margin-left: 10px;
+      transition: transform 0.3s ease;
+    }
+    
+    .btn:hover i {
+      transform: translateX(5px);
+    }
+    
+    /* تحسينات البطاقات */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px;
+    }
+    
+    .card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 25px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: var(--transition);
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .card-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background: var(--gold);
+      color: white;
+      padding: 6px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      z-index: 2;
+      animation: pulse 2s infinite;
+      box-shadow: 0 3px 10px rgba(212, 175, 55, 0.3);
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    .card-img-container {
+      width: 100%;
+      height: 240px;
+      overflow: hidden;
+      border-radius: var(--border-radius);
+      margin-bottom: 20px;
+      position: relative;
+    }
+    
+    .card-img-container::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 30%;
+      background: linear-gradient(to top, rgba(0,0,0,0.2), transparent);
+      pointer-events: none;
+    }
+    
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .card:hover img {
+      transform: scale(1.12);
+    }
+    
+    .card h3 {
+      margin: 18px 0;
+      color: var(--primary-pink);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    
+    .card p {
+      color: #666;
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+    
+    .price {
+      color: var(--primary-green);
+      font-weight: bold;
+      font-size: 1.4rem;
+      display: block;
+      margin: 15px 0;
+    }
+    
+    .add-to-cart {
+      background: var(--primary-green);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      width: 85%;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 10px rgba(122, 158, 132, 0.3);
+    }
+    
+    .add-to-cart:hover {
+      background: var(--dark-green);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(122, 158, 132, 0.4);
+    }
+    
+    .add-to-cart:active {
+      transform: translateY(0);
+    }
+    
+    .add-to-cart i {
+      margin-left: 10px;
+      transition: transform 0.3s ease;
+    }
+    
+    .add-to-cart:hover i {
+      transform: translateX(5px);
+    }
+    
+    /* أقسام خاصة */
+   
+    
+    #apropos {
+      background: var(--light-beige);
+      padding: 80px 30px;
+      text-align: center;
+      border-radius: 30px;
+      margin: 50px auto;
+    }
+    
+    #apropos p {
+      max-width: 850px;
+      margin: 0 auto;
+      line-height: 1.9;
+      font-size: 1.2rem;
+      color: #555;
+    }
+    
+    #contact {
+      background: var(--light-pink);
+      border-radius: 30px;
+      margin: 50px auto;
+      padding: 70px 30px;
+    }
+    
+    /* نموذج الاتصال - جديد */
+    .contact-form {
+      max-width: 850px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    
+    .form-group {
+      margin-bottom: 25px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: var(--primary-pink);
+      font-size: 1.1rem;
+    }
+    
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 15px 18px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      transition: var(--transition);
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--primary-green);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(122, 158, 132, 0.2);
+    }
+    
+    .form-group textarea {
+      min-height: 180px;
+      resize: vertical;
+    }
+    
+    .submit-btn {
+      background: var(--primary-green);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: var(--transition);
+      display: block;
+      width: 100%;
+      box-shadow: 0 4px 10px rgba(122, 158, 132, 0.3);
+    }
+    
+    .submit-btn:hover {
+      background: var(--dark-green);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(122, 158, 132, 0.4);
+    }
+    
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+    
+    /* معلومات الاتصال */
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 50px;
+    }
+    
+    .contact-card {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    
+    .contact-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .contact-card i {
+      font-size: 2.5rem;
+      color: var(--primary-pink);
+      margin-bottom: 20px;
+      transition: var(--transition);
+    }
+    
+    .contact-card:hover i {
+      transform: scale(1.1);
+    }
+    
+    .contact-card h3 {
+      margin-bottom: 15px;
+      color: var(--primary-green);
+      font-size: 1.4rem;
+    }
+    
+    .contact-card p {
+      color: #666;
+      font-size: 1.1rem;
+    }
+    
+    /* خريطة */
+    #map {
+      height: 400px;
+      border-radius: 15px;
+      margin-top: 40px;
+      box-shadow: var(--shadow);
+      border: 1px solid #ddd;
+    }
+    
+    /* الأسئلة الشائعة */
+    .faq-container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    
+    .faq-item {
+      background: white;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    
+    .faq-item:hover {
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .faq-question {
+      padding: 22px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      background: var(--light-beige);
+      transition: var(--transition);
+      font-size: 1.1rem;
+    }
+    
+    .faq-question:hover {
+      background: var(--light-pink);
+    }
+    
+    .faq-question i {
+      transition: var(--transition);
+      color: var(--primary-pink);
+    }
+    
+    .faq-answer {
+      padding: 0 22px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      line-height: 1.8;
+    }
+    
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+    }
+    
+    .faq-item.active .faq-answer {
+      max-height: 500px;
+      padding: 22px;
+    }
+    
+    /* تحسينات الفوتر */
+    footer {
+      background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 80px;
+      border-radius: 30px 30px 0 0;
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .social-icons {
+      margin: 25px 0;
+    }
+    
+    .social-icons a {
+      color: white;
+      font-size: 1.8rem;
+      margin: 0 15px;
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+    
+    .social-icons a:hover {
+      transform: translateY(-8px);
+    }
+    
+    .footer-links {
+      margin: 20px 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .footer-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      transition: var(--transition);
+    }
+    
+    .footer-links a:hover {
+      color: var(--light-pink);
+      text-decoration: underline;
+    }
+    
+    /* تأثيرات التمرير */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* إشعارات */
+    .notification {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: var(--primary-green);
+      color: white;
+      padding: 18px 28px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: var(--transition);
+      z-index: 1002;
+      display: flex;
+      align-items: center;
+      max-width: 350px;
+    }
+    
+    .notification.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .notification i {
+      margin-left: 12px;
+      font-size: 1.3rem;
+    }
+    
+    /* زر العودة للأعلى */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      width: 50px;
+      height: 50px;
+      background: var(--primary-pink);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.3rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 999;
+      box-shadow: 0 4px 12px rgba(162, 91, 116, 0.3);
+    }
+    
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .back-to-top:hover {
+      background: var(--primary-green);
+      transform: translateY(-5px);
+    }
+    
+    .services {
+      padding: 50px 20px;
+      background: #fffafc;
+      text-align: center;
+    }
+    
+    .services-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+    
+    .service-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s ease;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .service-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+    
+    /* قسم الشهادات */
+    .testimonials {
+      background: var(--light-beige);
+      padding: 70px 20px;
+      text-align: center;
+    }
+    
+    .testimonials-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .testimonial-card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+    }
+    
+    .testimonial-card::before {
+      content: "";
+      font-size: 5rem;
+      color: var(--primary-pink);
+      opacity: 0.2;
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-family: serif;
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 20px;
+      line-height: 1.8;
+      color: #555;
+    }
+    
+    .testimonial-author {
+      font-weight: bold;
+      color: var(--primary-green);
+    }
+    
+    /* قسم المدونة */
+    .blog {
+      background: var(--light-pink);
+      padding: 70px 20px;
+      text-align: center;
+    }
+    
+    .blog-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .blog-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    
+    .blog-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .blog-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    
+    .blog-content {
+      padding: 20px;
+    }
+    
+    .blog-title {
+      font-size: 1.4rem;
+      color: var(--primary-pink);
+      margin-bottom: 10px;
+    }
+    
+    .blog-excerpt {
+      color: #666;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+    
+    .blog-link {
+      color: var(--primary-green);
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+    }
+    
+    .blog-link i {
+      margin-right: 5px;
+      transition: var(--transition);
+    }
+    
+    .blog-link:hover i {
+      transform: translateX(-5px);
+    }
+    
+    /* تصميم متجاوب - تحسينات إضافية */
+    @media (max-width: 1200px) {
+      .header-content, .nav-container, .footer-content {
+        max-width: 1000px;
+      }
+    }
+    
+    @media (max-width: 992px) {
+      header h1 {
+        font-size: 2.3rem;
+      }
+      
+      header p {
+        font-size: 1.1rem;
+      }
+      
+      .hero {
+        padding: 80px 20px;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero p {
+        font-size: 1.3rem;
+      }
+      
+      .hero-logo {
+        width: 220px;
+      }
+      
+      h2 {
+        font-size: 2.1rem;
+      }
+      
+      .card-img-container {
+        height: 220px;
+      }
+      
+      .cart-popup {
+        width: 350px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      
+      .nav-container {
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      nav a {
+        width: 100%;
+        padding: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      nav a:last-child {
+        border-bottom: none;
+      }
+      
+      section {
+        padding: 50px 15px;
+      }
+      
+      .hero {
+        padding: 60px 15px;
+        margin: 0 10px 30px;
+        border-radius: 0 0 20px 20px;
+      }
+      
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+      
+      .btn {
+        padding: 14px 30px;
+        font-size: 1rem;
+      }
+      
+      .card {
+        padding: 20px;
+      }
+      
+      .cart-popup {
+        width: 320px;
+        padding: 20px;
+      }
+      
+      .contact-form {
+        padding: 25px;
+      }
+      
+      #map {
+        height: 300px;
+      }
+      
+      .back-to-top {
+        bottom: 20px;
+        left: 20px;
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+      }
+      
+      .footer-links a {
+        margin: 5px 10px;
+      }
+      
+      #services, #apropos, #contact {
+        padding: 50px 20px;
+        border-radius: 20px;
+      }
+      
+      .card-img-container {
+        height: 200px;
+      }
+      
+      .grid {
+        gap: 25px;
+      }
+      
+      .testimonials-container, .blog-container, .services-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      header {
+        padding: 20px 15px;
+      }
+      
+      header h1 {
+        font-size: 1.8rem;
+      }
+      
+      header p {
+        font-size: 1rem;
+      }
+      
+      .hero {
+        padding: 50px 15px;
+      }
+      
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .hero-logo {
+        width: 180px;
+        margin-bottom: 25px;
+      }
+      
+      h2 {
+        font-size: 1.8rem;
+        margin-bottom: 35px;
+        padding-bottom: 15px;
+      }
+      
+      h2::after {
+        width: 80px;
+      }
+      
+      .cart-popup {
+        width: 100%;
+        right: -100%;
+      }
+      
+      .notification {
+        right: 15px;
+        bottom: 15px;
+        left: 15px;
+        max-width: none;
+        padding: 15px 20px;
+      }
+      
+      .card {
+        padding: 15px;
+      }
+      
+      .card-img-container {
+        height: 180px;
+        margin-bottom: 15px;
+      }
+      
+      .card h3 {
+        font-size: 1.3rem;
+        margin: 12px 0;
+      }
+      
+      .card p {
+        font-size: 0.95rem;
+        margin-bottom: 12px;
+      }
+      
+      .price {
+        font-size: 1.2rem;
+        margin: 10px 0;
+      }
+      
+      .add-to-cart {
+        padding: 10px 20px;
+        font-size: 1rem;
+        width: 90%;
+      }
+      
+      .btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+      }
+      
+      .contact-form {
+        padding: 20px 15px;
+      }
+      
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        padding: 12px 15px;
+        font-size: 1rem;
+      }
+      
+      .submit-btn {
+        padding: 12px 20px;
+        font-size: 1rem;
+      }
+      
+      .contact-card {
+        padding: 20px 15px;
+      }
+      
+      .contact-card i {
+        font-size: 2rem;
+        margin-bottom: 15px;
+      }
+      
+      .contact-card h3 {
+        font-size: 1.2rem;
+      }
+      
+      .contact-card p {
+        font-size: 1rem;
+      }
+      
+      .faq-question {
+        padding: 18px;
+        font-size: 1rem;
+      }
+      
+      .faq-answer {
+        padding: 0 18px;
+        font-size: 0.95rem;
+      }
+      
+      .faq-item.active .faq-answer {
+        padding: 18px;
+      }
+      
+      .testimonial-card {
+        padding: 20px;
+      }
+      
+      .testimonial-text {
+        font-size: 0.95rem;
+      }
+      
+      .blog-content {
+        padding: 15px;
+      }
+      
+      .blog-title {
+        font-size: 1.2rem;
+      }
+      
+      .blog-excerpt {
+        font-size: 0.95rem;
+      }
+      
+      .footer-links {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .footer-links a {
+        margin: 5px 0;
+      }
+      
+      .social-icons a {
+        font-size: 1.5rem;
+        margin: 0 10px;
+      }
+      
+      .back-to-top {
+        bottom: 15px;
+        left: 15px;
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+    }
+    
+    @media (max-width: 400px) {
+      header h1 {
+        font-size: 1.6rem;
+      }
+      
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+      
+      h2 {
+        font-size: 1.6rem;
+      }
+      
+      .card-img-container {
+        height: 160px;
+      }
+      
+      .grid {
+        gap: 20px;
+      }
+      
+      .cart-item {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .cart-item-img {
+        margin-left: 0;
+        margin-bottom: 15px;
+      }
+      
+      .cart-item-details {
+        width: 100%;
+      }
+    }
+    
+    /* تحسينات للشاشات الكبيرة جداً */
+    @media (min-width: 1600px) {
+      .header-content, .nav-container, section, .footer-content {
+        max-width: 1400px;
+      }
+      
+      .hero-content {
+        max-width: 1200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <h1>Chkilita Boutique</h1>
+      <p>زيت طبيعية 100% و تبريمة مغربية أصيلة</p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <a href="#home"><i class="fas fa-home"></i> الرئيسية</a>
+      <a href="#produits"><i class="fas fa-shopping-bag"></i> منتجاتنا</a>
+      <a href="#services"><i class="fas fa-spa"></i> الخدمات</a>
+      <a href="#apropos"><i class="fas fa-info-circle"></i> من نحن</a>
+      <a href="#faq"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a>
+    </div>
+    <div class="cart-icon" id="cartIcon">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </nav>
+
+  <!-- سلة التسوق -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-popup" id="cartPopup">
+    <div class="cart-header">
+      <h3>سلة التسوق</h3>
+      <button class="close-cart" id="closeCart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <!-- سيتم إضافة العناصر هنا ديناميكيًا -->
+      <div class="empty-cart">
+        <i class="fas fa-shopping-cart"></i>
+        <p>سلة التسوق فارغة</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>المجموع:</span>
+        <span id="cartTotal">0.00 درهم</span>
+      </div>
+      <button class="checkout-btn">
+        <i class="fas fa-credit-card"></i> إتمام الشراء
+      </button>
+    </div>
+  </div>
+
+  <!-- إشعار -->
+  <div class="notification" id="notification">
+    <i class="fas fa-check-circle"></i>
+    <span>تمت إضافة المنتج إلى السلة</span>
+  </div>
+
+  <!-- زر العودة للأعلى -->
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>مرحبا بكم في Chkilita Boutique ✨</h1>
+      <p>زيت طبيعية 100% و تبريمة مغربية أصيلة للعناية بجمالك وطبيعتك.</p>
+      <a class="btn" href="https://www.instagram.com/chkilita_boutique" target="_blank">
+        <i class="fab fa-instagram"></i> زورونا على إنستاغرام
+      </a>
+    </div>
+  </section>
+
+  <!-- Produits -->
+  <section id="produits">
+    <h2>منتجاتنا</h2>
+    <div class="grid">
+      <div class="card fade-in">
+        <span class="card-badge">الأكثر مبيعاً</span>
+        <div class="card-img-container">
+          <img src="image/shoop.jpg" alt="زيت المسرارة">
+        </div>
+        <h3>زيت المسرارة</h3>
+        <p>زيت مغربي أصلي 100%، يغذي الشعر ويمنحها النضارة والحيوية.</p>
+        <span class="price">160 درهم</span>
+        <button class="add-to-cart" data-id="1" data-name="زيت المسرارة" data-price="160" data-image="https://via.placeholder.com/300x200/f8f3e6/5a7c65?text=زيت+المسرارة">
+          <i class="fas fa-cart-plus"></i> أضف إلى السلة
+        </button>
+      </div>
+      <div class="card fade-in">
+        <div class="card-img-container">
+          <img src="image/tbrima.jpg" alt="تبريمة مغربية">
+        </div>
+        <h3>تبريمة مغربية كبيرة</h3>
+        <p>مجموعة تبريمة مغربية أصلية للعناية الشاملة بالبشرة بمكونات طبيعية.</p>
+        <span class="price">160 درهم</span>
+        <button class="add-to-cart" data-id="2" data-name="تبريمة مغربية" data-price="150" data-image="https://via.placeholder.com/300x200/f8f3e6/a25b74?text=تبريمة+مغربية">
+          <i class="fas fa-cart-plus"></i> أضف إلى السلة
+        </button>
+      </div>
+      <div class="card fade-in">
+        <span class="card-badge">جديد</span>
+        <div class="card-img-container">
+          <img src="image/tbrima.jpg" alt="تبريمة مغربية">
+        </div>
+        <h3>تبريمة مغربية صغيرة</h3>
+        <p>مجموعة تبريمة مغربية أصلية للعناية الشاملة بالبشرة بمكونات طبيعية.</p>
+        <span class="price">30 درهم</span>
+        <button class="add-to-cart" data-id="3" data-name="زيت الخروع المغربي" data-price="120" data-image="https://via.placeholder.com/300x200/f8f3e6/7a9e84?text=زيت+الخروع">
+          <i class="fas fa-cart-plus"></i> أضف إلى السلة
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+<section id="services" class="services">
+  <h2 class="section-title">خدماتنا</h2>
+  <div class="services-container">
+    
+    <!-- زيت الشعر -->
+    <div class="service-card">
+      <img src="image/zit.jpg" alt="زيت الشعر">
+      <h3>زيت الشعر</h3>
+      <p>
+        زيت طبيعي خاص بالشعر 🌿<br>
+        • كيطول الشعر<br>
+        • كيقويه<br>
+        • كيعطيه لمعان طبيعي ✨
+      </p>
+    </div>
+
+    <!-- تبريمة -->
+    <div class="service-card">
+      <img src="image/tbrima.jpg" alt="تبريمة">
+      <h3>تبريمة</h3>
+      <p>
+        عناية شاملة للشعر والبشرة 💆‍♀️<br>
+        • كتهيئد الصباغة للشعر<br>
+        • كتوحّد لون البشرة<br>
+        • كتزيدك أناقة وجمال 🌸
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- قسم الشهادات -->
+<section class="testimonials">
+  <h2>آراء عملائنا</h2>
+  <div class="testimonials-container">
+    <div class="testimonial-card fade-in">
+      <p class="testimonial-text">"جودة المنتجات ممتازة، وزيت المسرارة ساعد كثيراً في تطويل شعري وتقويته في وقت قصير."</p>
+      <p class="testimonial-author">- سارة من الدار البيضاء</p>
+    </div>
+    <div class="testimonial-card fade-in">
+      <p class="testimonial-text">"التبريمة المغربية رائعة، بشرة ناعمة وملساء بعد أول استخدام. أنصح بها كل صديقاتي."</p>
+      <p class="testimonial-author">- فاطمة من مراكش</p>
+    </div>
+    <div class="testimonial-card fade-in">
+      <p class="testimonial-text">"خدمة عملاء ممتازة وتوصيل سريع. المنتجات طبيعية 100% كما هو موصوف."</p>
+      <p class="testimonial-author">- أحمد من الرباط</p>
+    </div>
+  </div>
+</section>
+
+  <!-- Apropos -->
+  <section id="apropos">
+    <h2>من نحن</h2>
+    <p class="fade-in">
+      نحن <strong>Chkilita Boutique</strong> 🌸  
+      متجر مغربي يهتم بتقديم أجود زيت طبيعية والتبريمة المغربية الأصيلة.  
+      رؤيتنا: نوصل التراث المغربي الأصيل لكل بيت ونبني علامة مغربية قوية.  
+      قيمنا: الأصالة – الجودة – الثقة – الطبيعة 🌿
+    </p>
+  </section>
+
+  <!-- الأسئلة الشائعة -->
+  <section id="faq">
+    <h2>الأسئلة الشائعة</h2>
+    <div class="faq-container">
+      <div class="faq-item fade-in">
+        <div class="faq-question">
+          <span>كيف يمكنني طلب المنتجات؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>يمكنك طلب المنتجات مباشرة من خلال الموقع عن طريق إضافتها إلى سلة التسوق وإكمال عملية الشراء، أو عبر التواصل معنا على الواتساب أو إنستغرام.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item fade-in">
+        <div class="faq-question">
+          <span>ما هي مدة التوصيل؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>مدة التوصيل تتراوح بين 24  عمل داخل المغرب، حسب الموقع. .</p>
+        </div>
+      </div>
+      
+      <div class="faq-item fade-in">
+        <div class="faq-question">
+          <span>هل المنتجات طبيعية 100%?</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>نعم, جميع منتجاتنا طبيعية 100% وخالية من أي مواد كيميائية أو additives. نحن نحرص على استخدام أفضل المكونات الطبيعية المغربية الأصيلة.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item fade-in">
+        <div class="faq-question">
+          <span>ما هي طرق الدفع المتاحة؟</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>الدفع عند الاستلام داخل المغرب</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="social-icons">
+        <a href="https://www.instagram.com/chkilita_boutique" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="https://wa.me/212600000000" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      
+      <div class="footer-links">
+        <a href="#home">الرئيسية</a>
+        <a href="#produits">المنتجات</a>
+        <a href="#services">الخدمات</a>
+        <a href="#apropos">من نحن</a>
+        <a href="#contact">اتصل بنا</a>
+      </div>
+      
+      <p>© 2025 Chkilita Boutique - جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <script>
+    // تأثير التمرير للعناصر
+    document.addEventListener('DOMContentLoaded', function() {
+      const fadeElements = document.querySelectorAll('.fade-in');
+      
+      const fadeInOptions = {
+        threshold: 0.2,
+        rootMargin: '0px 0px -50px 0px'
+      };
+      
+      const fadeInObserver = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, fadeInOptions);
+      
+      fadeElements.forEach(element => {
+        fadeInObserver.observe(element);
+      });
+      
+      // إدارة سلة التسوق
+      let cart = [];
+      const cartIcon = document.getElementById('cartIcon');
+      const cartCount = document.getElementById('cartCount');
+      const cartPopup = document.getElementById('cartPopup');
+      const cartOverlay = document.getElementById('cartOverlay');
+      const closeCart = document.getElementById('closeCart');
+      const cartItems = document.getElementById('cartItems');
+      const cartTotal = document.getElementById('cartTotal');
+      const notification = document.getElementById('notification');
+      const backToTop = document.getElementById('backToTop');
+      
+      // زر العودة للأعلى
+      window.addEventListener('scroll', toggleBackToTop);
+      
+      function toggleBackToTop() {
+        if (window.scrollY > 500) {
+          backToTop.classList.add('visible');
+        } else {
+          backToTop.classList.remove('visible');
+        }
+      }
+      
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+      
+      // فتح وإغلاق سلة التسوق
+      cartIcon.addEventListener('click', () => {
+        cartPopup.classList.add('open');
+        cartOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+      
+      closeCart.addEventListener('click', closeCartPopup);
+      cartOverlay.addEventListener('click', closeCartPopup);
+      
+      function closeCartPopup() {
+        cartPopup.classList.remove('open');
+        cartOverlay.classList.remove('open');
+        document.body.style.overflow = 'auto';
+      }
+      
+      // إضافة منتج إلى السلة
+      const addToCartButtons = document.querySelectorAll('.add-to-cart');
+      addToCartButtons.forEach(button => {
+        button.addEventListener('click', addToCart);
+      });
+      
+      function addToCart(e) {
+        const button = e.currentTarget;
+        const id = button.dataset.id;
+        const name = button.dataset.name;
+        const price = parseFloat(button.dataset.price);
+        const image = button.dataset.image;
+        
+        // التحقق إذا كان المنتج موجوداً بالفعل في السلة
+        const existingItem = cart.find(item => item.id === id);
+        
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({
+            id,
+            name,
+            price,
+            image,
+            quantity: 1
+          });
+        }
+        
+        updateCart();
+        showNotification(`تمت إضافة ${name} إلى السلة`);
+        
+        // تأثير اهتزاز للسلة
+        cartIcon.classList.add('shake');
+        setTimeout(() => {
+          cartIcon.classList.remove('shake');
+        }, 500);
+      }
+      
+      // تحديث سلة التسوق
+      function updateCart() {
+        // تحديث العدد
+        const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+        cartCount.textContent = totalItems;
+        
+        // تحديث العناصر
+        if (cart.length === 0) {
+          cartItems.innerHTML = `
+            <div class="empty-cart">
+              <i class="fas fa-shopping-cart"></i>
+              <p>سلة التسوق فارغة</p>
+            </div>
+          `;
+        } else {
+          cartItems.innerHTML = '';
+          cart.forEach(item => {
+            const cartItemElement = document.createElement('div');
+            cartItemElement.classList.add('cart-item');
+            cartItemElement.innerHTML = `
+              <div class="cart-item-img">
+                <img src="${item.image}" alt="${item.name}">
+              </div>
+              <div class="cart-item-details">
+                <div class="cart-item-title">${item.name}</div>
+                <div class="cart-item-price">${item.price} درهم</div>
+                <div class="cart-item-quantity">
+                  <button class="quantity-btn decrease" data-id="${item.id}">-</button>
+                  <span class="quantity-number">${item.quantity}</span>
+                  <button class="quantity-btn increase" data-id="${item.id}">+</button>
+                </div>
+              </div>
+              <button class="remove-item" data-id="${item.id}">&times;</button>
+            `;
+            cartItems.appendChild(cartItemElement);
+          });
+          
+          // إضافة أحداث للزيادة والنقصان والحذف
+          document.querySelectorAll('.increase').forEach(button => {
+            button.addEventListener('click', increaseQuantity);
+          });
+          
+          document.querySelectorAll('.decrease').forEach(button => {
+            button.addEventListener('click', decreaseQuantity);
+          });
+          
+          document.querySelectorAll('.remove-item').forEach(button => {
+            button.addEventListener('click', removeItem);
+          });
+        }
+        
+        // تحديث المجموع
+        const total = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+        cartTotal.textContent = `${total.toFixed(2)} درهم`;
+      }
+      
+      // زيادة الكمية
+      function increaseQuantity(e) {
+        const id = e.target.dataset.id;
+        const item = cart.find(item => item.id === id);
+        item.quantity += 1;
+        updateCart();
+      }
+      
+      // تقليل الكمية
+      function decreaseQuantity(e) {
+        const id = e.target.dataset.id;
+        const item = cart.find(item => item.id === id);
+        
+        if (item.quantity > 1) {
+          item.quantity -= 1;
+        } else {
+          cart = cart.filter(item => item.id !== id);
+        }
+        
+        updateCart();
+      }
+      
+      // إزالة العنصر
+      function removeItem(e) {
+        const id = e.target.dataset.id;
+        const item = cart.find(item => item.id === id);
+        cart = cart.filter(item => item.id !== id);
+        updateCart();
+        showNotification(`تم إزالة ${item.name} من السلة`);
+      }
+      
+      // عرض الإشعار
+      function showNotification(message) {
+        notification.querySelector('span').textContent = message;
+        notification.classList.add('show');
+        
+        setTimeout(() => {
+          notification.classList.remove('show');
+        }, 3000);
+      }
+      
+      // إدارة نموذج الاتصال
+      const contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // هنا يمكنك إضافة كود إرسال النموذج إلى الخادم
+          // لأغراض العرض، سنعرض رسالة نجاح فقط
+          alert('شكراً لتواصلكم معنا! سنرد عليكم في أقرب وقت ممكن.');
+          contactForm.reset();
+        });
+      }
+      
+      // إدارة الأسئلة الشائعة
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+          const isActive = item.classList.contains('active');
+          
+          // إغلاق جميع الأسئلة الأخرى
+          faqItems.forEach(faqItem => {
+            faqItem.classList.remove('active');
+          });
+          
+          // فتح السؤال الحالي إذا لم يكن مفتوحاً
+          if (!isActive) {
+            item.classList.add('active');
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
